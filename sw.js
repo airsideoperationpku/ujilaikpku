@@ -49,44 +49,52 @@ self.addEventListener('activate', event => {
   self.clients.claim();
 });
 
-// 3. Fetch Strategy: Cache-First untuk aset statis, Network-First untuk API
+// 3. Fetch Strategy
 self.addEventListener('fetch', event => {
-  const url = new URL(event.request.url);
+  const request = event.request;
+
+  // Hanya tangani GET; biarkan POST/PUT/PATCH/DELETE melalui ke jaringan
+  if (request.method !== 'GET') {
+    return;
+  }
+
+  const url = new URL(request.url);
 
   // Supabase API: network-first, fallback cache
   if (url.hostname.includes('supabase.co')) {
     event.respondWith(
-      fetch(event.request)
+      fetch(request)
         .then(response => {
           if (response && response.status === 200) {
             const cloned = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(event.request, cloned));
+            caches.open(CACHE_NAME).then(cache => cache.put(request, cloned));
           }
           return response;
         })
-        .catch(() => caches.match(event.request))
+        .catch(() => caches.match(request) || new Response('Offline', { status: 503 }))
     );
     return;
   }
 
-  // Aset statis: cache-first, fallback network
+  // Aset statis & navigasi: cache-first, fallback jaringan
   event.respondWith(
-    caches.match(event.request)
+    caches.match(request)
       .then(cached => {
         if (cached) return cached;
-        return fetch(event.request)
+        return fetch(request)
           .then(response => {
             if (response && response.status === 200 && response.type === 'basic') {
               const cloned = response.clone();
-              caches.open(CACHE_NAME).then(cache => cache.put(event.request, cloned));
+              caches.open(CACHE_NAME).then(cache => cache.put(request, cloned));
             }
             return response;
           })
           .catch(() => {
-            // Fallback untuk navigasi HTML saat offline
-            if (event.request.mode === 'navigate') {
-              return caches.match('./index.html');
+            // Offline: navigasi HTML fallback ke index.html
+            if (request.mode === 'navigate') {
+              return caches.match('./index.html') || new Response('Offline', { status: 503 });
             }
+            return new Response('Not available offline', { status: 503 });
           });
       })
   );

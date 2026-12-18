@@ -1,5 +1,5 @@
 const CACHE_NAME = 'siul-pku-v3';
-const STATIC_ASSETS = [
+const urlsToCache = [
   './',
   './index.html',
   './home.html',

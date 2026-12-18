@@ -1,29 +1,63 @@
 {
+  "id": "siul-pku",
   "name": "SIUL PKU - Uji Laik",
   "short_name": "SIUL PKU",
+  "description": "Sistem Informasi Uji Laik Kendaraan & GSE Bandar Udara",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#e1e7f0",
-  "theme_color": "#0d6efd",
   "orientation": "portrait",
+  "background_color": "#0d6efd",
+  "theme_color": "#0d6efd",
+  "launch_handler": {
+    "client_mode": ["navigate-existing", "focus-existing"]
+  },
+  "shortcuts": [
+    {
+      "name": "Rekapitulasi",
+      "short_name": "Rekap",
+      "description": "Buka halaman rekapitulasi uji laik",
+      "url": "./index.html",
+      "icons": [{ "src": "https://i.imgur.com/ghmC9XV.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Database Kendaraan",
+      "short_name": "Database",
+      "description": "Buka database kendaraan dan GSE",
+      "url": "./index.html",
+      "icons": [{ "src": "https://i.imgur.com/ghmC9XV.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Uji Laik Baru",
+      "short_name": "Uji Laik",
+      "description": "Buat permintaan uji laik baru",
+      "url": "./index.html",
+      "icons": [{ "src": "https://i.imgur.com/ghmC9XV.png", "sizes": "192x192" }]
+    }
+  ],
   "icons": [
     {
-      "src": "https://i.imgur.com/ghmC9XV.png",
+      "src": "https://ready-white-ixqloa1mpz.edgeone.app/LOGO_AIRSIDE_OPERATION_MASTER_2025-removebg-preview.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "https://i.imgur.com/ghmC9XV.png",
+      "src": "https://ready-white-ixqloa1mpz.edgeone.app/LOGO_AIRSIDE_OPERATION_MASTER_2025-removebg-preview.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2942/2942813.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://i.imgur.com/ghmC9XV.png",
+      "sizes": "192x192",
+      "type": "image/png"
     }
   ]
 }
-
-
-
-
-

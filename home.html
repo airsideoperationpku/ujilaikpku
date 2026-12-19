@@ -1072,6 +1072,14 @@
             color: #fff;
         }
         [data-bs-theme="dark"] .shadow-sm { box-shadow: var(--card-shadow) !important; }
+        [data-bs-theme="dark"] .btn-outline-dark {
+            color: #e2e8f0 !important;
+            border-color: #6c757d !important;
+        }
+        [data-bs-theme="dark"] .btn-outline-dark:hover {
+            background-color: #343a40 !important;
+            color: #fff !important;
+        }
         [data-bs-theme="dark"] .page-item .page-link { background-color: #16202f; border-color: #2b3a4d; color: #e2e8f0; }
         [data-bs-theme="dark"] .qr-box { background: #fff; }
         [data-bs-theme="dark"] .ts-dropdown { background-color: #16202f; color: #e2e8f0; }
@@ -1259,12 +1267,15 @@
             @page {
                 size: A4;
                 margin: 6mm;
+                background: #fff;
             }
 
-            html, body {
+            html, body,
+            html[data-bs-theme="dark"], body[data-bs-theme="dark"] {
                 margin: 0 !important;
                 padding: 0 !important;
                 background: #fff !important;
+                color: #000 !important;
                 width: 100% !important;
                 height: auto !important;
                 -webkit-print-color-adjust: exact;
@@ -1284,9 +1295,10 @@
                 position: relative !important;
                 left: 0 !important;
                 top: 0 !important;
-                width: 100% !important;
+                width: 210mm !important;
+                max-width: 100% !important;
                 min-height: auto !important;
-                margin: 0 !important;
+                margin: 0 auto !important;
                 padding: 0 !important;
                 background: #fff !important;
                 overflow: visible !important;
@@ -1298,6 +1310,61 @@
                 visibility: visible !important;
             }
 
+            /* Dark mode print: force white background & black text on everything inside print area */
+            [data-bs-theme="dark"] #printArea * {
+                background: #fff !important;
+                color: #000 !important;
+                border-color: #dee2e6 !important;
+            }
+            [data-bs-theme="dark"] .print-sheet {
+                background: #fff !important;
+                color: #000 !important;
+            }
+            [data-bs-theme="dark"] #printArea .card,
+            [data-bs-theme="dark"] #printArea .modal-content,
+            [data-bs-theme="dark"] #printArea .modal-header,
+            [data-bs-theme="dark"] #printArea .bg-light,
+            [data-bs-theme="dark"] #printArea .table-light > thead > tr > th {
+                background-color: #fff !important;
+                color: #000 !important;
+                border-color: #dee2e6 !important;
+            }
+            [data-bs-theme="dark"] #printArea .table {
+                --bs-table-bg: #fff !important;
+                --bs-table-color: #000 !important;
+                --bs-table-striped-bg: transparent !important;
+                --bs-table-hover-bg: transparent !important;
+                color: #000 !important;
+            }
+            [data-bs-theme="dark"] #printArea .table-bordered > :not(caption) > * > * {
+                border-color: #dee2e6 !important;
+            }
+            [data-bs-theme="dark"] #printArea .text-dark,
+            [data-bs-theme="dark"] #printArea .text-secondary,
+            [data-bs-theme="dark"] #printArea h1,
+            [data-bs-theme="dark"] #printArea h2,
+            [data-bs-theme="dark"] #printArea h3,
+            [data-bs-theme="dark"] #printArea h4,
+            [data-bs-theme="dark"] #printArea h5,
+            [data-bs-theme="dark"] #printArea h6,
+            [data-bs-theme="dark"] #printArea p,
+            [data-bs-theme="dark"] #printArea span,
+            [data-bs-theme="dark"] #printArea td,
+            [data-bs-theme="dark"] #printArea th {
+                color: #000 !important;
+            }
+            [data-bs-theme="dark"] #printArea .form-control,
+            [data-bs-theme="dark"] #printArea .form-select,
+            [data-bs-theme="dark"] #printArea .input-group-text {
+                background-color: #fff !important;
+                color: #000 !important;
+                border-color: #ced4da !important;
+            }
+            [data-bs-theme="dark"] #printArea .shadow-sm,
+            [data-bs-theme="dark"] #printArea .card {
+                box-shadow: none !important;
+            }
+
             .print-sheet {
                 margin: 0 !important;
                 padding: 0 !important;
@@ -1306,6 +1373,10 @@
                 page-break-before: auto;
                 page-break-after: auto;
                 break-inside: auto;
+                width: 100% !important;
+                box-sizing: border-box !important;
+                background: #fff !important;
+                color: #000 !important;
             }
 
             .print-sheet img {
@@ -2085,32 +2156,40 @@
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label class="form-label small fw-bold">Pemilik</label>
-                            <select id="astOwner" class="form-select" required>
-                                <option value="">-- Pilih Pemilik --</option>
-                                <option value="PT. Gapura Angkasa">PT. Gapura Angkasa</option>
-                                <option value="PT. Mora Sanel Lestari">PT. Mora Sanel Lestari</option>
-                                <option value="CELEBI">CELEBI</option>
-                                <option value="PT. Garuda Maintenance Facility Aeroasia">PT. Garuda Maintenance Facility Aeroasia</option>
-                                <option value="LION GROUP">LION GROUP</option>
-                                <option value="Batam Aero Teknik">Batam Aero Teknik</option>
-                                <option value="Jas Aero Engineering">Jas Aero Engineering</option>
-                                <option value="PT. Parewa Citra Katering">PT. Parewa Citra Katering</option>
-                                <option value="PT. Prima Transportasi Servis Indonesia">PT. Prima Transportasi Servis Indonesia</option>
-                                <option value="PT. Gajayana Makmur Sejati">PT. Gajayana Makmur Sejati</option>
-                                <option value="PT. Injourney Airport Services">PT. Injourney Airport Services</option>
-                                <option value="Angkasa Pura Kargo">Angkasa Pura Kargo</option>
-                                <option value="Angkasa Pura Solusi">Angkasa Pura Solusi</option>
-                                <option value="Pemprov Riau">Pemprov Riau</option>
-                                <option value="BMKG">BMKG</option>
-                                <option value="AIRNAV">AIRNAV</option>
-                                <option value="Imigrasi">Imigrasi</option>
-                                <option value="Bea Cukai">Bea Cukai</option>
-                                <option value="Balai Karantina Kesehatan (KKP)">Balai Karantina Kesehatan (KKP)</option>
-                                <option value="Pertamina Patra Niaga">Pertamina Patra Niaga</option>
-                                <option value="Fajar Riau Wisata">Fajar Riau Wisata</option>
-                                <option value="Dzakki Buana Tour">Dzakki Buana Tour</option>
-                                <option value="Anugrah Berlian Lestari">Anugrah Berlian Lestari</option>
-                            </select>
+                            <div class="input-group">
+                                <select id="astOwner" class="form-select" required onchange="app.onOwnerChange()">
+                                    <option value="">-- Pilih Pemilik --</option>
+                                    <option value="PT. Gapura Angkasa">PT. Gapura Angkasa</option>
+                                    <option value="PT. Mora Sanel Lestari">PT. Mora Sanel Lestari</option>
+                                    <option value="CELEBI">CELEBI</option>
+                                    <option value="PT. Garuda Maintenance Facility Aeroasia">PT. Garuda Maintenance Facility Aeroasia</option>
+                                    <option value="LION GROUP">LION GROUP</option>
+                                    <option value="Batam Aero Teknik">Batam Aero Teknik</option>
+                                    <option value="Jas Aero Engineering">Jas Aero Engineering</option>
+                                    <option value="PT. Parewa Citra Katering">PT. Parewa Citra Katering</option>
+                                    <option value="PT. Prima Transportasi Servis Indonesia">PT. Prima Transportasi Servis Indonesia</option>
+                                    <option value="PT. Gajayana Makmur Sejati">PT. Gajayana Makmur Sejati</option>
+                                    <option value="PT. Injourney Airport Services">PT. Injourney Airport Services</option>
+                                    <option value="Angkasa Pura Kargo">Angkasa Pura Kargo</option>
+                                    <option value="Angkasa Pura Solusi">Angkasa Pura Solusi</option>
+                                    <option value="Pemprov Riau">Pemprov Riau</option>
+                                    <option value="BMKG">BMKG</option>
+                                    <option value="AIRNAV">AIRNAV</option>
+                                    <option value="Imigrasi">Imigrasi</option>
+                                    <option value="Bea Cukai">Bea Cukai</option>
+                                    <option value="Balai Karantina Kesehatan (KKP)">Balai Karantina Kesehatan (KKP)</option>
+                                    <option value="Pertamina Patra Niaga">Pertamina Patra Niaga</option>
+                                    <option value="Fajar Riau Wisata">Fajar Riau Wisata</option>
+                                    <option value="Dzakki Buana Tour">Dzakki Buana Tour</option>
+                                    <option value="Anugrah Berlian Lestari">Anugrah Berlian Lestari</option>
+                                    <option value="__TAMBAH_BARU__">+ Tambah Pemilik Baru...</option>
+                                </select>
+                                <button class="btn btn-outline-secondary btn-sm" type="button" id="btnAddOwner" onclick="app.tambahPemilikBaru()" title="Tambah pemilik baru"><i class="bi bi-plus"></i></button>
+                            </div>
+                            <div id="ownerBaruInput" class="mt-2 d-none">
+                                <input type="text" id="astOwnerBaru" class="form-control form-control-sm" placeholder="Ketik nama pemilik baru...">
+                                <div class="form-text small">Ketik nama pemilik baru, lalu klik tombol + di sebelah dropdown untuk menyimpan.</div>
+                            </div>
                         </div>
                         <div class="col-md-6"><label class="form-label small fw-bold">Jenis</label><select id="astType" class="form-select"><option value="Motorized">Motorized</option><option value="Non-Motorized">Non-Motorized</option></select></div>
                         <div class="col-md-6"><label class="form-label small fw-bold">Nama Aset</label><input type="text" id="astName" class="form-control" required></div>
@@ -2499,6 +2578,7 @@
     const app = {
         sb: null,
         cachedAssets: [],
+        customOwners: [],
         cachedInspections: [],
         filteredInspections: [],
         personilCache: [],
@@ -6114,6 +6194,55 @@
                 const url = asset.photo_url;
                 document.getElementById('assetPhotoPreviewForm').innerHTML = url ? `<img src="${url}" style="width:60px;height:60px;object-fit:cover;border-radius:4px">` : `<div class="bg-secondary text-white rounded d-flex align-items-center justify-content-center" style="width:60px; height:60px;"><i class="bi bi-image fs-4"></i></div>`;
             }
+        },
+
+        // Tampilkan/sembunyikan input pemilik baru saat opsi dipilih
+        onOwnerChange: function() {
+            const sel = document.getElementById('astOwner');
+            const inputWrap = document.getElementById('ownerBaruInput');
+            const input = document.getElementById('astOwnerBaru');
+            if (sel.value === '__TAMBAH_BARU__') {
+                inputWrap.classList.remove('d-none');
+                input.focus();
+            } else {
+                inputWrap.classList.add('d-none');
+            }
+        },
+
+        // Simpan nama pemilik baru ke dalam daftar dropdown dan pilihnya
+        tambahPemilikBaru: function() {
+            const sel = document.getElementById('astOwner');
+            const input = document.getElementById('astOwnerBaru');
+            const inputWrap = document.getElementById('ownerBaruInput');
+            const nama = (input.value || '').trim();
+            if (!nama) return alert("Masukkan nama pemilik terlebih dahulu.");
+
+            // Hindari duplikasi (case-insensitive)
+            const sudahAda = Array.from(sel.options).some(o =>
+                o.value !== '' && o.value !== '__TAMBAH_BARU__' &&
+                o.text.toLowerCase() === nama.toLowerCase()
+            );
+            if (sudahAda) {
+                return alert("Pemilik '" + nama + "' sudah ada dalam daftar.");
+            }
+
+            // Simpan ke daftar kustom agar tidak hilang saat form di-reset
+            this.customOwners.push(nama);
+
+            // Tambahkan opsi baru ke select sebelum opsi "Tambah Baru"
+            const optBaru = document.createElement('option');
+            optBaru.value = nama;
+            optBaru.text = nama;
+            const optTambah = sel.querySelector('option[value="__TAMBAH_BARU__"]');
+            if (optTambah) {
+                sel.insertBefore(optBaru, optTambah);
+            } else {
+                sel.appendChild(optBaru);
+            }
+
+            sel.value = nama;
+            input.value = '';
+            inputWrap.classList.add('d-none');
         },
 
         submitInspection: async function(e) {

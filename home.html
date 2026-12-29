@@ -1263,6 +1263,22 @@
             #personilTableView .qr-box.qr-mini .qr-img { max-height: 46px; }
         }
 
+[data-bs-theme="dark"] .checklist-card {
+            background-color: #1a2434;
+            border-color: #2b3a4d;
+            color: #e2e8f0;
+        }
+        [data-bs-theme="dark"] .checklist-card .text-dark,
+        [data-bs-theme="dark"] .checklist-card .form-check-label.text-secondary {
+            color: #e2e8f0 !important;
+        }
+        [data-bs-theme="dark"] .checklist-card .form-control {
+            background-color: #16202f;
+            border-color: #2b3a4d;
+            color: #e2e8f0;
+        }
+        [data-bs-theme="dark"] .checklist-card .form-control::placeholder { color: #7c8ba1; }
+
         @media print {
             @page {
                 size: A4;
@@ -1715,7 +1731,7 @@
                                     <thead class="table-light">
                                         <tr>
                                             <th class="ps-3">Tanggal Uji</th>
-                                            <th>Nama unit Kendaraan/GSE</th>
+                                            <th>Nama GSE / No GSE</th>
                                             <th class="text-center">Tipe</th>
                                             <th class="text-center">AMC</th>
                                             <th class="text-center">AE</th>
@@ -3852,9 +3868,9 @@
             // "column inspections.role_status does not exist".
             const cols = await this.getInspectionColumns();
             const hasRoleStatus = cols.includes('role_status');
-            const selectCols = hasRoleStatus
-                ? 'id, date, status, role_status, notes, signatures, inspector_names, assets(name, gse_no)'
-                : 'id, date, status, notes, signatures, inspector_names, assets(name, gse_no)';
+             const selectCols = hasRoleStatus
+                 ? 'id, date, status, role_status, notes, signatures, inspector_names, assets(name, gse_no, type, owner)'
+                 : 'id, date, status, notes, signatures, inspector_names, assets(name, gse_no, type, owner)';
             const { data, error } = await this.sb.from('inspections')
                 .select(selectCols)
                 .order('date', { ascending: false });
@@ -3870,22 +3886,26 @@
             const normalized = this.normalizeRole(role);
             const myKey = this.getCurrentRoleStatusKey(normalized);
             const out = [];
-            (rows || []).forEach(insp => {
-                // Item yang sudah Lulus bukan pesan masuk lagi
-                if (insp.status === 'Lulus') return;
-                if (myKey) {
-                    const s = this.getRoleStatuses(insp)[myKey];
-                    if (s === 'Selesai' || s === 'Lulus' || s === 'Memenuhi') return;
-                    out.push(insp);
-                    return;
-                }
-                if (this.isAirportRole(normalized)) {
-                    if (this.getAirportApprovalStatus(insp) === 'Selesai') return;
-                    out.push(insp);
-                    return;
-                }
-                out.push(insp);
-            });
+             (rows || []).forEach(insp => {
+                 // Item yang sudah Lulus bukan pesan masuk lagi
+                 if (insp.status === 'Lulus') return;
+                 const asset = insp.assets || {};
+                 const isNonMotorized = (asset.type || '').toString().toLowerCase() === 'non-motorized' || (asset.type || '').toString().toLowerCase() === 'non motorized';
+                 // Kendaraan/GSE Non-Motorized: AE dan ARFF tidak menerima pesan masuk
+                 if (isNonMotorized && (normalized === 'ae' || normalized === 'arff')) return;
+                 if (myKey) {
+                     const s = this.getRoleStatuses(insp)[myKey];
+                     if (s === 'Selesai' || s === 'Lulus' || s === 'Memenuhi') return;
+                     out.push(insp);
+                     return;
+                 }
+                 if (this.isAirportRole(normalized)) {
+                     if (this.getAirportApprovalStatus(insp) === 'Selesai') return;
+                     out.push(insp);
+                     return;
+                 }
+                 out.push(insp);
+             });
             return out;
         },
 
@@ -3948,16 +3968,22 @@
                     return '<span class="badge bg-success">Siap disetujui Airport</span>';
                 }
                 const st = this.getRoleStatuses(insp);
-                const done = ['amc', 'ae', 'arff'].filter(k =>
+                const aType = ((insp.assets && insp.assets.type) || '').toString().toLowerCase().replace(/\s+/g, '-');
+                const isNonMotorized = aType === 'non-motorized';
+                const keys = isNonMotorized ? ['amc'] : ['amc', 'ae', 'arff'];
+                const done = keys.filter(k =>
                     st[k] === 'Selesai' || st[k] === 'Lulus' || st[k] === 'Memenuhi').length;
-                return '<span class="badge bg-secondary">Menunggu AMC/AE/ARFF (' + done + '/3)</span>';
+                return '<span class="badge bg-secondary">Menunggu ' +
+                    (isNonMotorized ? 'AMC' : 'AMC/AE/ARFF') + ' (' + done + '/' + keys.length + ')</span>';
             }
             const st = this.getRoleStatuses(insp);
-            const done = ['amc', 'ae', 'arff'].filter(k =>
-                st[k] === 'Selesai' || st[k] === 'Lulus' || st[k] === 'Memenuhi').length;
+            const aType = ((insp.assets && insp.assets.type) || '').toString().toLowerCase().replace(/\s+/g, '-');
+            const isNonMotorized = aType === 'non-motorized';
+            const keys = isNonMotorized ? ['amc'] : ['amc', 'ae', 'arff'];
+            const done = keys.filter(k => st[k] === 'Selesai' || st[k] === 'Lulus' || st[k] === 'Memenuhi').length;
             const badgeStatus = insp.status === 'Pending' ? 'bg-warning text-dark' : 'bg-secondary';
             return '<span class="badge ' + badgeStatus + '">' + this.escHtml(insp.status) + '</span>' +
-                '<span class="badge bg-light text-dark border">' + done + '/3 role selesai</span>';
+                '<span class="badge bg-light text-dark border">' + done + '/' + keys.length + ' role selesai</span>';
         },
 
         // Render daftar pesan masuk ke dalam dropdown lonceng
@@ -4132,13 +4158,17 @@
 
         // Apakah seluruh role (AMC, AE, ARFF) sudah selesai validasi
         // sehingga record siap di-approve oleh Airport?
+        // Jenis Non-Motorized: hanya AMC yang perlu selesai (AE/ARFF dilewati).
         isReadyForAirportApproval: function(insp) {
             if (!insp) return false;
+            const aType = ((insp.assets && insp.assets.type) || '').toString().toLowerCase().replace(/\s+/g, '-');
+            const isNonMotorized = aType === 'non-motorized';
             const st = this.getRoleStatuses(insp);
             const done = (k) => {
                 const v = (st[k] || '').toString().trim();
                 return v === 'Selesai' || v === 'Lulus' || v === 'Memenuhi';
             };
+            if (isNonMotorized) return done('amc');
             return done('amc') && done('ae') && done('arff');
         },
 
@@ -5086,7 +5116,11 @@
                         signatures: { eme: null, arff: null, amc: null },
                         inspector_complete: false
                     };
-                    const roleStatus = { amc: 'Belum', ae: 'Belum', arff: 'Belum' };
+                     const selectedAsset = (this.cachedAssets || []).find(a => a.id == assetId) || {};
+                     const isNonMotorized = ((selectedAsset.type || '') + '').toLowerCase().replace(/\s+/g, '-') === 'non-motorized' || ((selectedAsset.type || '') + '').toLowerCase() === 'non motorized';
+                     const roleStatus = isNonMotorized
+                         ? { amc: 'Belum', airport: 'Belum' }
+                         : { amc: 'Belum', ae: 'Belum', arff: 'Belum', airport: 'Belum' };
                     const payload = await this.buildInspectionPayload(basePayload, this.currentInspectionType || 'uji_laik', roleStatus);
                     const { error } = await this.sb.from('inspections').insert([payload]);
                     this.loading(false);
@@ -5146,6 +5180,9 @@
                 .forEach(el => el.classList.add('d-none'));
             document.getElementById('inspectionStepForm').classList.remove('d-none');
             this.fillAssetDetails();
+            // Tandai unit Non-Motorized (AMC menjalankan seluruh item 44)
+            const _astNew = (this.cachedAssets || []).find(a => a.id == assetId);
+            this._currentAssetNonMotorized = ((_astNew && _astNew.type) || '').toString().toLowerCase().replace(/\s+/g, '-') === 'non-motorized';
             // Tampilkan Nama Inspektor sesuai akun login (di bawah nama unit)
             await this.displayInspectorInfo();
             // Tunggu checklist selesai dirender agar user langsung bisa
@@ -5256,6 +5293,9 @@
             // Role Airport tidak punya daftar item pemeriksaan sendiri
             if (this.isAirportRole(wanted)) return [];
 
+            // Jenis Non-Motorized: AMC menjalankan seluruh item (44) seperti Admin
+            if (this._currentAssetNonMotorized && wanted.toLowerCase() === 'amc') return CHECKLIST_ITEMS;
+
             // 1) Cocokkan persis (case-sensitive)
             if (ROLE_CHECKLISTS[wanted] && ROLE_CHECKLISTS[wanted].length) {
                 return ROLE_CHECKLISTS[wanted];
@@ -5334,7 +5374,7 @@
                 const idNotNeed = `chk_${seq}_${idx}_notneed`;
                 return `
                     <div class="col-12 col-md-6" data-item-name="${item}">
-                        <div class="border p-2 rounded bg-white shadow-sm h-100">
+                        <div class="border p-2 rounded checklist-card shadow-sm h-100">
                             <span class="small fw-bold text-dark d-block mb-2">${idx + 1}. ${item}</span>
                             <div class="d-flex gap-3 flex-wrap">
                                 <div class="form-check m-0">
@@ -5575,6 +5615,10 @@
 
                 if (myKey) {
                     inspections = inspections.filter(insp => {
+                        // Jenis Non-Motorized: hanya AMC yang divalidasi, AE/ARFF tidak pesan
+                        const aType = ((insp.assets && insp.assets.type) || '').toString().toLowerCase().replace(/\s+/g, '-');
+                        const isNonMotorized = aType === 'non-motorized';
+                        if (isNonMotorized && (normalizedRole === 'ae' || normalizedRole === 'arff')) return false;
                         const statuses = this.getRoleStatuses(insp);
                         const s = statuses[myKey];
                         return !(s === 'Selesai' || s === 'Lulus' || s === 'Memenuhi');
@@ -5601,6 +5645,11 @@
                     const asset = insp.assets || {};
                     const namaUnit = asset.name || '-';
                     const noGSE = asset.gse_no || '-';
+                    const ownerText = (asset.owner || '').toString().trim();
+                    const typeText = (asset.type || '').toString().trim();
+                    const subtitleParts = [];
+                    if (ownerText) subtitleParts.push('Perusahaan: ' + ownerText);
+                    if (typeText) subtitleParts.push('Jenis: ' + typeText);
                     const status = insp.status;
 
                     // --- Status validasi per role (AMC / AE / ARFF) ---
@@ -5609,15 +5658,30 @@
                         const s = (v || 'Belum').toString();
                         if (s === 'Selesai' || s === 'Lulus' || s === 'Memenuhi') return 'bg-success';
                         if (s === 'Pending') return 'bg-warning text-dark';
-                        return 'bg-secondary';
+                        return 'bg-danger';
                     };
                     const labelRole = (v) => {
                         const s = (v || 'Belum').toString();
-                        if (s === 'Selesai' || s === 'Lulus' || s === 'Memenuhi') return 'Selesai';
-                        if (s === 'Pending') return 'Pending';
-                        return 'Belum';
+                        if (s === 'Selesai' || s === 'Lulus' || s === 'Memenuhi') return 'Finish';
+                        if (s === 'Pending') return 'Progress';
+                        return 'On Hold';
                     };
-                    const cellRole = (k) => `<td class="text-center"><span class="badge ${badgeRole(roleStatuses[k])}">${labelRole(roleStatuses[k])}</span></td>`;
+                    const roleIcon = (v) => {
+                        const s = (v || 'Belum').toString();
+                        if (s === 'Selesai' || s === 'Lulus' || s === 'Memenuhi') return '<i class="bi bi-check2"></i> ';
+                        if (s === 'Pending') return '<i class="bi bi-hourglass"></i> ';
+                        return '<i class="bi bi-exclamation-triangle"></i> ';
+                    };
+                    const cellRole = (k) => `<td class="text-center"><span class="badge ${badgeRole(roleStatuses[k])}">${roleIcon(roleStatuses[k])}${labelRole(roleStatuses[k])}</span></td>`;
+                    // Viewer Super Admin/Admin/Airport: pada unit Non-Motorized,
+                    // AE & ARFF tidak divalidasi -> tampilkan strip (-).
+                    const viewerIsAdminLevel = (role === 'admin' || role === 'super admin' || this.isAirportRole(role));
+                    const isNonMotorizedRow = ((insp.assets && insp.assets.type) || '').toString().toLowerCase().replace(/\s+/g, '-') === 'non-motorized';
+                    const cellRoleDash = (k) => `<td class="text-center"><span class="text-muted" style="text-decoration:line-through;">-</span></td>`;
+                    const roleCell = (k) => {
+                        if (viewerIsAdminLevel && isNonMotorizedRow && (k === 'ae' || k === 'arff')) return cellRoleDash(k);
+                        return cellRole(k);
+                    };
 
                     // Tentukan tombol aksi
                     let tombolEdit = '';
@@ -5663,15 +5727,15 @@
                     container.innerHTML += `
                         <tr>
                             <td>${insp.date}</td>
-                            <td>${namaUnit}<br><small class="text-muted">${noGSE}</small></td>
+                            <td>${this.escHtml(namaUnit)} / ${this.escHtml(noGSE)}<br><small class="text-muted">${subtitleParts.length ? this.escHtml(subtitleParts.join(' &middot; ')) : ''}</small></td>
                             <td class="text-center">
                                 <span class="badge ${tipeUji === 'ramp_check' ? 'bg-info' : 'bg-primary'}">
                                     ${labelTipe}
                                 </span>
                             </td>
-                            ${cellRole('amc')}
-                            ${cellRole('ae')}
-                            ${cellRole('arff')}
+                            ${roleCell('amc')}
+                            ${roleCell('ae')}
+                            ${roleCell('arff')}
                             ${cellRole('airport')}
                             <td class="text-center">
                                 <span class="badge ${badgeStatus}">
@@ -6398,6 +6462,10 @@
             this.updateRoleStatusBar(data);
             // Set tipe uji (dari kolom 'type' bila ada, atau dari marker pada 'notes')
             this.currentInspectionType = this.getInspectionType(data);
+            // Tandai unit Non-Motorized agar formulir AMC menampilkan
+            // seluruh item (44) dan alur approve langsung oleh Airport
+            const _ast = (this.cachedAssets || []).find(a => a.id == data.asset_id);
+            this._currentAssetNonMotorized = ((_ast && _ast.type) || '').toString().toLowerCase().replace(/\s+/g, '-') === 'non-motorized';
             const typeInput = document.getElementById('inspectionType');
             if (typeInput) typeInput.value = this.currentInspectionType;
             const badge = document.getElementById('inspectionTypeBadge');

@@ -1279,6 +1279,239 @@
         }
         [data-bs-theme="dark"] .checklist-card .form-control::placeholder { color: #7c8ba1; }
 
+        /* Pesan Masuk: di layar kecil, tabel berubah jadi deretan kartu */
+        @media (max-width: 768px) {
+            #inboxTableLayer thead { display: none !important; }
+            #inboxTableLayer .inbox-row-desktop { display: none !important; }
+            #inboxTableLayer .inbox-row-mobile { display: table-row !important; }
+            #inboxTableLayer tbody tr.inbox-row-mobile {
+                display: table-row;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 0;
+                margin-bottom: .6rem;
+                box-shadow: var(--card-shadow);
+            }
+            #inboxTableLayer tbody tr.inbox-row-mobile > td {
+                display: block;
+                padding: 0;
+                border: none !important;
+            }
+            .inbox-card { padding: .75rem; }
+            .inbox-card-title { font-size: 1rem; }
+        }
+
+        /* ============================================================
+           Database Kendaraan/GSE: tabel berubah jadi kartu di layar kecil
+           ============================================================ */
+        @media (max-width: 768px) {
+            #assetTableLayer thead { display: none !important; }
+            #assetTableLayer .asset-row-desktop { display: none !important; }
+            #assetTableLayer .asset-row-mobile {
+                display: block;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                margin-bottom: .6rem;
+                overflow: hidden;
+                box-shadow: var(--card-shadow);
+            }
+            #assetTableLayer .asset-card { padding: .85rem .9rem; }
+            #assetTableLayer .asset-card-top {
+                display: flex;
+                align-items: center;
+                gap: .75rem;
+            }
+            #assetTableLayer .asset-thumb {
+                width: 64px;
+                height: 64px;
+                flex-shrink: 0;
+                border: 1px solid var(--border);
+            }
+            #assetTableLayer .asset-card-main { flex: 1 1 auto; min-width: 0; }
+            #assetTableLayer .asset-card-name {
+                font-weight: 700;
+                font-size: 1rem;
+                line-height: 1.25;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            #assetTableLayer .asset-card-sub {
+                font-size: .8rem;
+                color: var(--bs-secondary-color, #6c757d);
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            #assetTableLayer .asset-card-rows {
+                margin: .6rem 0 0 .9rem;
+                padding-left: .9rem;
+                border-left: 2px solid var(--border);
+                font-size: .85rem;
+            }
+            #assetTableLayer .asset-card-rows > div {
+                display: flex;
+                align-items: baseline;
+                gap: .5rem;
+                padding: .12rem 0;
+            }
+            #assetTableLayer .asset-card-rows .lbl {
+                flex: 0 0 92px;
+                color: var(--bs-secondary-color, #6c757d);
+                font-size: .72rem;
+                text-transform: uppercase;
+                letter-spacing: .3px;
+                font-weight: 700;
+            }
+            #assetTableLayer .asset-card-rows .val { flex: 1 1 auto; min-width: 0; }
+            #assetTableLayer .asset-card-actions {
+                display: flex;
+                gap: .4rem;
+                margin-top: .7rem;
+                padding-top: .6rem;
+                border-top: 1px dashed var(--border);
+            }
+            #assetTableLayer .asset-card-actions .btn { flex: 1 1 0; }
+        }
+
+        @media (max-width: 400px) {
+            #assetTableLayer .asset-card-top { gap: .55rem; }
+            #assetTableLayer .asset-thumb { width: 52px; height: 52px; }
+            #assetTableLayer .asset-card-rows .lbl { flex-basis: 78px; }
+        }
+
+        /* ============================================================
+           Rekapitulasi (Home): tabel berubah jadi kartu di layar kecil
+           ============================================================ */
+        #recapTableLayer table {
+            border-collapse: separate;
+            border-spacing: 0 .5rem;
+        }
+        #recapTableLayer thead th {
+            border: 0;
+            border-bottom: 1px solid var(--border);
+            border-radius: 0;
+        }
+        #recapTableLayer tbody tr {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+        }
+        #recapTableLayer tbody td {
+            border: 0;
+            vertical-align: middle;
+            padding: .75rem .6rem;
+        }
+        #recapTableLayer tbody tr:first-child td:first-child { border-top-left-radius: 12px; }
+        #recapTableLayer tbody tr:first-child td:last-child { border-top-right-radius: 12px; }
+        #recapTableLayer tbody tr:last-child td:first-child { border-bottom-left-radius: 12px; }
+        #recapTableLayer tbody tr:last-child td:last-child { border-bottom-right-radius: 12px; }
+
+        @media (max-width: 768px) {
+            #recapTableLayer thead { display: none !important; }
+            #recapTableLayer .recap-row-desktop { display: none !important; }
+            #recapTableLayer .recap-row-mobile {
+                display: block;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                margin-bottom: .6rem;
+                overflow: hidden;
+                box-shadow: var(--card-shadow);
+            }
+            #recapTableLayer .recap-row-mobile > td { display: block; padding: 0; border: none !important; }
+            #recapTableLayer .recap-card { padding: .85rem .9rem; }
+            #recapTableLayer .recap-card-top {
+                display: flex;
+                align-items: flex-start;
+                gap: .6rem;
+            }
+            #recapTableLayer .recap-card-main { flex: 1 1 auto; min-width: 0; }
+            #recapTableLayer .recap-card-actions {
+                display: flex;
+                gap: .4rem;
+                flex-shrink: 0;
+            }
+            #recapTableLayer .recap-card-actions .btn { flex: 0 0 auto; width: auto; }
+            #recapTableLayer .recap-card-title {
+                font-weight: 700;
+                font-size: 1rem;
+                line-height: 1.25;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            #recapTableLayer .recap-card-sub {
+                font-size: .8rem;
+                color: var(--bs-secondary-color, #6c757d);
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            #recapTableLayer .recap-card-rows {
+                margin: .6rem 0 0 .9rem;
+                padding-left: .9rem;
+                border-left: 2px solid var(--border);
+                font-size: .85rem;
+            }
+            #recapTableLayer .recap-card-rows > div {
+                display: flex;
+                align-items: baseline;
+                gap: .5rem;
+                padding: .12rem 0;
+            }
+            #recapTableLayer .recap-card-rows .lbl {
+                flex: 0 0 92px;
+                color: var(--bs-secondary-color, #6c757d);
+                font-size: .72rem;
+                text-transform: uppercase;
+                letter-spacing: .3px;
+                font-weight: 700;
+            }
+            #recapTableLayer .recap-card-rows .val { flex: 1 1 auto; min-width: 0; }
+            #recapTableLayer .recap-card-actions {
+                display: flex;
+                gap: .4rem;
+                margin-left: auto;
+                padding-left: .5rem;
+            }
+            #recapTableLayer .recap-card-actions .btn { flex: 0 0 auto; width: auto; }
+        }
+
+        @media (max-width: 400px) {
+            #recapTableLayer .recap-card-top { flex-wrap: wrap; }
+            #recapTableLayer .recap-card-rows .lbl { flex-basis: 78px; }
+        }
+
+        /* Tabel Pesan Masuk: tampil sebagai deretan kartu (rounded + spasi antar baris) */
+        #inboxTableLayer table {
+            border-collapse: separate;
+            border-spacing: 0 .5rem;
+        }
+        #inboxTableLayer thead th {
+            border: 0;
+            border-bottom: 1px solid var(--border);
+            border-radius: 0;
+        }
+        #inboxTableLayer tbody tr {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+        }
+        #inboxTableLayer tbody td {
+            border: 0;
+            vertical-align: middle;
+            padding: .75rem .6rem;
+        }
+        #inboxTableLayer tbody tr:first-child td:first-child { border-top-left-radius: 12px; }
+        #inboxTableLayer tbody tr:first-child td:last-child { border-top-right-radius: 12px; }
+        #inboxTableLayer tbody tr:last-child td:first-child { border-bottom-left-radius: 12px; }
+        #inboxTableLayer tbody tr:last-child td:last-child { border-bottom-right-radius: 12px; }
+
         @media print {
             @page {
                 size: A4;
@@ -1603,7 +1836,7 @@
         </div>
 
         <div class="card shadow-sm border-0">
-            <div class="table-responsive">
+            <div id="recapTableLayer" class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
                         <tr>
@@ -1685,11 +1918,15 @@
                     <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
                     <input type="text" id="assetSearchInput" class="form-control border-start-0" placeholder="Cari Nama/Plat/GSE..." onkeyup="app.filterAssets(this.value)">
                 </div>
-                <button class="btn btn-primary shadow-sm text-nowrap" onclick="app.showAssetModal()"><i class="bi bi-plus-lg"></i> Tambah Unit</button>
+                <button class="btn btn-primary shadow-sm d-none d-md-inline-block text-nowrap" onclick="app.showAssetModal()"><i class="bi bi-plus-lg"></i> Tambah Unit</button>
             </div>
         </div>
+        <!-- Tombol tambah unit mobile: icon badge menu kanan bawah -->
+        <button class="btn btn-primary rounded-circle shadow d-md-none asset-add-fab" onclick="app.showAssetModal()" title="Tambah Unit" aria-label="Tambah Unit" style="width:56px;height:56px;font-size:24px;position:fixed;right:1rem;bottom:calc(1rem + var(--bottomnav-h, 56px) + env(safe-area-inset-bottom, 0px));z-index:1045;">
+            <i class="bi bi-plus-lg"></i>
+        </button>
         <div class="card shadow-sm border-0">
-            <div class="table-responsive">
+            <div id="assetTableLayer" class="table-responsive">
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
                         <tr>
@@ -1707,21 +1944,26 @@
     </div>
 
     <div id="page-inspection" class="d-none">
+        <!-- Tombol Tambah Uji Laik (badge icon, muncul saat scroll) -->
+        <div id="inspectionAddFab" class="d-none position-fixed bottom-0 end-0 p-3" style="z-index:1050;">
+            <button class="btn btn-primary rounded-circle shadow" style="width:56px;height:56px;font-size:24px;" onclick="app.openInspectionTypeModal()" title="Tambah Uji Laik">
+                <i class="bi bi-plus-lg"></i>
+            </button>
+        </div>
         <div class="row justify-content-center">
             <div class="col-lg-10">
                 <div class="card shadow-sm border-0">
 
                     <!-- STEP 1: Inbox / Welcome -->
-                    <div id="inspectionStepInbox" class="card-body p-5 text-center">
-                        <h2 class="fw-bold text-primary mb-3"><i class="bi bi-inboxes me-2"></i>Pesan Masuk</h2>
-                        <p class="text-muted mb-4">Selamat datang di modul Uji Laik. Silakan pilih opsi berikut untuk memulai.</p>
-                        
-                        <!-- Tombol Tambah Uji Laik: Super Admin, Admin & AMC -->
-                        <div id="inspectionAddWrapper" class="d-none mb-4">
-                            <button class="btn btn-primary px-4 py-3" onclick="app.openInspectionTypeModal()">
+                    <div id="inspectionStepInbox" class="card-body p-5 text-center position-relative">
+                        <!-- Tombol Tambah Uji Laik: kanan atas di dalam layer -->
+                        <div id="inspectionAddTopBar" class="d-none position-absolute top-0 end-0 p-3">
+                            <button class="btn btn-primary px-4" onclick="app.openInspectionTypeModal()">
                                 <i class="bi bi-plus-circle me-2"></i> Tambah Uji Laik
                             </button>
                         </div>
+                        <h2 class="fw-bold text-primary mb-3"><i class="bi bi-inboxes me-2"></i>Pesan Masuk</h2>
+                        <p class="text-muted mb-4">Selamat datang di modul Uji Laik. Silakan pilih opsi berikut untuk memulai.</p>
                         
                         <!-- Tabel Layer Bawah: Pesan Masuk -->
                         <div id="inboxTableLayer" class="d-none card p-4 my-4">
@@ -1730,15 +1972,15 @@
                                 <table class="table table-sm table-bordered">
                                     <thead class="table-light">
                                         <tr>
-                                            <th class="ps-3">Tanggal Uji</th>
-                                            <th>Nama GSE / No GSE</th>
-                                            <th class="text-center">Tipe</th>
-                                            <th class="text-center">AMC</th>
-                                            <th class="text-center">AE</th>
-                                            <th class="text-center">ARFF</th>
-                                            <th class="text-center">Airport</th>
-                                            <th class="text-center">Status</th>
-                                            <th class="text-center">Aksi</th>
+                                            <th class="ps-3" id="col-date">Tanggal Uji</th>
+                                            <th id="col-unit">Nama GSE / No GSE</th>
+                                            <th class="text-center" id="col-type">Tipe</th>
+                                            <th class="text-center" id="col-amc">AMC</th>
+                                            <th class="text-center" id="col-ae">AE</th>
+                                            <th class="text-center" id="col-arff">ARFF</th>
+                                            <th class="text-center" id="col-airport">Airport</th>
+                                            <th class="text-center" id="col-status">Status</th>
+                                            <th class="text-center" id="col-actions">Aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody id="inboxTableBody">
@@ -4275,9 +4517,28 @@
         // (Super Admin, Admin, dan AMC boleh membuat uji laik baru)
         updateInspectionAddButton: async function() {
             const role = await this.getCurrentRole();
-            const wrap = document.getElementById('inspectionAddWrapper');
+            const wrap = document.getElementById('inspectionAddTopBar');
             if (wrap) wrap.classList.toggle('d-none', !this.canCreateInspection(role));
+            this.updateInspectionAddScroll();
+            if (!this._inspectionAddScrollHooked) {
+                this._inspectionAddScrollHooked = true;
+                window.addEventListener('scroll', () => this.updateInspectionAddScroll(), { passive: true });
+            }
             return role;
+        },
+
+        // Atas headbar: tombol teks kanan atas. Saat scroll:
+        // sembunyikan tombol teks & tampilkan badge icon kanan bawah.
+        updateInspectionAddScroll: function() {
+            const fab = document.getElementById('inspectionAddFab');
+            const wrap = document.getElementById('inspectionAddTopBar');
+            if (!fab || !wrap) return;
+// Mobile: hanya badge icon kanan bawah (tanpa tombol teks)
+            const isMobile = window.innerWidth <= 768;
+            const scrolled = window.scrollY > 80;
+            fab.classList.toggle('d-none', !scrolled);
+            const showTopText = !isMobile && !scrolled;
+            wrap.classList.toggle('d-none', !showTopText);
         },
 
         // Membuka pop-up pilihan tipe uji (Uji Laik / Ramp Check)
@@ -5633,6 +5894,22 @@
                 // Filter: jika status sudah Lulus, data hilang (pindah ke rekapitulasi home)
                 const filteredInspections = inspections.filter(insp => insp.status !== 'Lulus');
                 
+                // Kolom tabel pesan masuk disesuaikan role:
+// AE/ARFF hanya menampilkan kolom role sendiri (tanpa AMC/Airport).
+                const normR = (role || '').toString().trim().toLowerCase();
+                const hideCols = (id) => { const el = document.getElementById('col-' + id); if (el) el.classList.toggle('d-none', false); };
+                const setCol = (id, show) => { const el = document.getElementById('col-' + id); if (el) el.classList.toggle('d-none', !show); };
+                const isAe = normR === 'ae';
+                const isArff = normR === 'arff';
+                if (isAe || isArff) {
+                    setCol('amc', false);
+                    setCol('ae', isAe);
+                    setCol('arff', isArff);
+                    setCol('airport', false);
+                } else {
+                    setCol('amc', true); setCol('ae', true); setCol('arff', true); setCol('airport', true);
+                }
+
                 container.innerHTML = '';
                 
                 if (filteredInspections.length === 0) {
@@ -5672,12 +5949,13 @@
                         if (s === 'Pending') return '<i class="bi bi-hourglass"></i> ';
                         return '<i class="bi bi-exclamation-triangle"></i> ';
                     };
-                    const cellRole = (k) => `<td class="text-center"><span class="badge ${badgeRole(roleStatuses[k])}">${roleIcon(roleStatuses[k])}${labelRole(roleStatuses[k])}</span></td>`;
+                    const roleLabel = { amc: 'AMC', ae: 'AE', arff: 'ARFF', airport: 'Airport' };
+                    const cellRole = (k) => `<td class="text-center" data-label="${roleLabel[k] || k}"><span class="badge ${badgeRole(roleStatuses[k])}">${roleIcon(roleStatuses[k])}${labelRole(roleStatuses[k])}</span></td>`;
                     // Viewer Super Admin/Admin/Airport: pada unit Non-Motorized,
                     // AE & ARFF tidak divalidasi -> tampilkan strip (-).
                     const viewerIsAdminLevel = (role === 'admin' || role === 'super admin' || this.isAirportRole(role));
                     const isNonMotorizedRow = ((insp.assets && insp.assets.type) || '').toString().toLowerCase().replace(/\s+/g, '-') === 'non-motorized';
-                    const cellRoleDash = (k) => `<td class="text-center"><span class="text-muted" style="text-decoration:line-through;">-</span></td>`;
+                    const cellRoleDash = (k) => `<td class="text-center" data-label="${roleLabel[k] || k}"><span class="text-muted" style="text-decoration:line-through;">-</span></td>`;
                     const roleCell = (k) => {
                         if (viewerIsAdminLevel && isNonMotorizedRow && (k === 'ae' || k === 'arff')) return cellRoleDash(k);
                         return cellRole(k);
@@ -5724,26 +6002,60 @@
                         : status === 'Draft' ? 'bg-secondary'
                         : 'bg-info';
 
+                    const myRoleNorm = (role || '').toString().trim().toLowerCase();
+                    // Role AE/ARFF: tampilkan hanya kolom role sendiri + Status + Aksi
+                    const compactRole = (myRoleNorm === 'ae' || myRoleNorm === 'arff') ? myRoleNorm : null;
+                    let roleCells = '';
+                    if (compactRole) {
+                        roleCells = roleCell(compactRole);
+                    } else {
+                        roleCells = `${roleCell('amc')}${roleCell('ae')}${roleCell('arff')}${cellRole('airport')}`;
+                    }
+
+                    const roleBadgeTop = (() => {
+                        const k = myRoleNorm;
+                        if (k === 'ae' || k === 'arff' || k === 'amc') return labelRole(roleStatuses[k]) === 'On Hold' ? 'On Hold' : (labelRole(roleStatuses[k]) === 'Progress' ? 'Progress' : 'Finish');
+                        const st2 = this.getRoleStatuses(insp);
+                        const done = ['amc', 'ae', 'arff'].filter(x => st2[x] === 'Selesai' || st2[x] === 'Lulus' || st2[x] === 'Memenuhi').length;
+                        if (this.isAirportRole(myRoleNorm)) return this.isReadyForAirportApproval(insp) ? 'Finish' : (done > 0 ? 'Progress' : 'On Hold');
+                        return 'On Hold';
+                    })();
+
                     container.innerHTML += `
-                        <tr>
-                            <td>${insp.date}</td>
-                            <td>${this.escHtml(namaUnit)} / ${this.escHtml(noGSE)}<br><small class="text-muted">${subtitleParts.length ? this.escHtml(subtitleParts.join(' &middot; ')) : ''}</small></td>
-                            <td class="text-center">
+                        <tr class="inbox-row-desktop">
+                            <td data-label="Tanggal Uji">${insp.date}</td>
+                            <td data-label="Nama GSE / No GSE">${this.escHtml(namaUnit)} / ${this.escHtml(noGSE)}<br><small class="text-muted">${subtitleParts.length ? this.escHtml(subtitleParts.join(' &middot; ')) : ''}</small></td>
+                            <td data-label="Tipe" class="text-center">
                                 <span class="badge ${tipeUji === 'ramp_check' ? 'bg-info' : 'bg-primary'}">
                                     ${labelTipe}
                                 </span>
                             </td>
-                            ${roleCell('amc')}
-                            ${roleCell('ae')}
-                            ${roleCell('arff')}
-                            ${cellRole('airport')}
-                            <td class="text-center">
+                            ${roleCells}
+                            <td data-label="Status" class="text-center">
                                 <span class="badge ${badgeStatus}">
                                     ${status}
                                 </span>
                             </td>
-                            <td class="text-center">
+                            <td data-label="Aksi" class="text-center cell-actions">
                                 ${tombolEdit}${tombolDelete}
+                            </td>
+                        </tr>
+                        <tr class="inbox-row-mobile d-md-none">
+                            <td colspan="9" class="p-0">
+                                <div class="inbox-card">
+                                    <div class="inbox-card-top d-flex justify-content-between align-items-center mb-2">
+                                        <span class="badge ${roleBadgeTop === 'Finish' ? 'bg-success' : (roleBadgeTop === 'Progress' ? 'bg-warning text-dark' : 'bg-danger')}">
+                                            ${roleBadgeTop === 'Finish' ? '<i class="bi bi-check2"></i> ' : (roleBadgeTop === 'Progress' ? '<i class="bi bi-hourglass"></i> ' : '<i class="bi bi-exclamation-triangle"></i> ')} ${roleBadgeTop}
+                                        </span>
+                                        <span class="small text-muted">${this.escHtml(insp.date)}</span>
+                                    </div>
+                                    <div class="inbox-card-title fw-bold">${this.escHtml(namaUnit)} / ${this.escHtml(noGSE)}</div>
+                                    <div class="small text-muted">${subtitleParts.length ? this.escHtml(subtitleParts.join(' &middot; ')) : ''}</div>
+                                    <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top">
+                                        <span class="badge ${badgeStatus}">${status}</span>
+                                        <span class="d-flex gap-1">${tombolEdit}${tombolDelete}</span>
+                                    </div>
+                                </div>
                             </td>
                         </tr>
                     `;
@@ -5989,27 +6301,53 @@
                         (names.amc || '').trim()
                     );
                 const inspectorStatus = inspectorComplete ? 'Lengkap' : 'Tidak Lengkap';
+                const typeBadge = this.getInspectionType(insp) === 'ramp_check' ? 'bg-info' : 'bg-primary';
+                const typeLabel = this.getInspectionType(insp) === 'ramp_check' ? 'Ramp Check' : 'Uji Laik';
+                const statusBadge = insp.status === 'Lulus' ? 'bg-success' : insp.status === 'Pending' ? 'bg-warning text-dark' : insp.status === 'Draft' ? 'bg-secondary' : 'bg-info';
                 const btnEdit = (insp.status === 'Lulus' && inspectorStatus === 'Lengkap')
                     ? ''
-                    : `<button class="btn btn-sm btn-outline-warning" onclick="app.editInspection('${insp.id}')"><i class="bi bi-pencil"></i></button>`;
+                    : `<button class="btn btn-sm btn-outline-warning" onclick="app.editInspection('${insp.id}')" title="Edit"><i class="bi bi-pencil"></i></button>`;
 
                 const checked = this.selectedRecapIds.has(insp.id) ? 'checked' : '';
 
                 tbody.innerHTML += `
-                    <tr>
+                    <tr class="recap-row-desktop">
                         <td class="ps-4 text-center">
                             <input type="checkbox" ${checked} onchange="app.toggleRecapSelection('${insp.id}', this.checked)">
                         </td>
                         <td class="fw-bold">${insp.date}</td>
                         <td class="fw-bold">${asset.name} / ${asset.gse_no || '-'}<br><small class="text-muted">${asset.owner || '-'}</small></td>
-                        <td><span class="badge ${this.getInspectionType(insp) === 'ramp_check' ? 'bg-info' : 'bg-primary'}">${this.getInspectionType(insp) === 'ramp_check' ? 'Ramp Check' : 'Uji Laik'}</span></td>
-                        <td><span class="badge ${insp.status === 'Lulus' ? 'bg-success' : insp.status === 'Pending' ? 'bg-warning text-dark' : insp.status === 'Draft' ? 'bg-secondary' : 'bg-info'}">${insp.status}</span></td>
+                        <td><span class="badge ${typeBadge}">${typeLabel}</span></td>
+                        <td><span class="badge ${statusBadge}">${insp.status}</span></td>
                         <td><small>${inspectorStatus}</small></td>
                         <td class="text-center">
                             <div class="btn-group">
                                 ${btnEdit}
-                                <button class="btn btn-sm btn-outline-dark" onclick="app.printReport('${insp.id}')"><i class="bi bi-printer"></i></button>
-                                <button class="btn btn-sm btn-outline-danger" onclick="app.deleteInspection('${insp.id}')"><i class="bi bi-trash"></i></button>
+                                <button class="btn btn-sm btn-outline-dark" onclick="app.printReport('${insp.id}')" title="Cetak"><i class="bi bi-printer"></i></button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="app.deleteInspection('${insp.id}')" title="Hapus"><i class="bi bi-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="recap-row-mobile d-md-none">
+                        <td colspan="7" class="p-0">
+                            <div class="recap-card">
+                                <div class="recap-card-top">
+                                    <div class="recap-card-main">
+                                        <div class="recap-card-title">${asset.name} / ${asset.gse_no || '-'}</div>
+                                        <div class="recap-card-sub">${asset.owner || '-'}</div>
+                                    </div>
+                                    <div class="recap-card-actions">
+                                        ${btnEdit}
+                                        <button class="btn btn-sm btn-outline-dark" onclick="app.printReport('${insp.id}')" title="Cetak"><i class="bi bi-printer"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="app.deleteInspection('${insp.id}')" title="Hapus"><i class="bi bi-trash"></i></button>
+                                    </div>
+                                </div>
+                                <div class="recap-card-rows">
+                                    <div><span class="lbl">Tanggal</span><span class="val">${insp.date}</span></div>
+                                    <div><span class="lbl">Inspektor</span><span class="val">${inspectorStatus}</span></div>
+                                    <div><span class="lbl">Tipe</span><span class="val"><span class="badge ${typeBadge}">${typeLabel}</span></span></div>
+                                    <div><span class="lbl">Status</span><span class="val"><span class="badge ${statusBadge}">${insp.status}</span></span></div>
+                                </div>
                             </div>
                         </td>
                     </tr>`;
@@ -6175,20 +6513,42 @@
                 data.forEach(ast => {
                     const photo = ast.photo_url || 'https://via.placeholder.com/60?text=No+Img';
                     const badge = ast.type === 'Motorized' ? 'bg-danger' : 'bg-success';
-                    tbody.innerHTML += `
-                        <tr>
-                            <td class="ps-4"><img src="${photo}" class="asset-thumb shadow-sm" onclick="window.open('${photo}')"></td>
-                            <td><span class="badge ${badge} mb-1">${ast.type}</span><br><strong>${ast.name}</strong></td>
-                            <td>${ast.plate || '-'}<br>${ast.gse_no}</td>
-                            <td>${ast.owner}<br><small class="text-muted">${ast.fuel}</small></td>
-                            <td class="text-center">
-                                <div class="btn-group">
-                                    <button class="btn btn-sm btn-outline-info" onclick="app.showHistory('${ast.id}')"><i class="bi bi-clock-history"></i></button>
-                                    <button class="btn btn-sm btn-outline-warning" onclick="app.showAssetModal('${ast.id}')"><i class="bi bi-pencil"></i></button>
-                                    <button class="btn btn-sm btn-outline-danger" onclick="app.deleteAsset('${ast.id}')"><i class="bi bi-trash"></i></button>
+                    const actions = `
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-outline-info" onclick="app.showHistory('${ast.id}')" title="Riwayat"><i class="bi bi-clock-history"></i></button>
+                            <button class="btn btn-sm btn-outline-warning" onclick="app.showAssetModal('${ast.id}')" title="Edit"><i class="bi bi-pencil"></i></button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="app.deleteAsset('${ast.id}')" title="Hapus"><i class="bi bi-trash"></i></button>
+                        </div>`;
+                    const text = (s) => s == null ? '-' : String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                    const sub = `${ast.type} · ${text(ast.owner)} · ${text(ast.fuel)}`;
+                tbody.innerHTML += `
+                    <tr class="asset-row-desktop">
+                        <td class="ps-4"><img src="${photo}" class="asset-thumb shadow-sm" onclick="window.open('${photo}')"></td>
+                        <td><span class="badge ${badge} mb-1">${ast.type}</span><br><strong>${text(ast.name)}</strong></td>
+                        <td>${text(ast.plate) || '-'}<br>${text(ast.gse_no)}</td>
+                        <td>${text(ast.owner)}<br><small class="text-muted">${text(ast.fuel)}</small></td>
+                        <td class="text-center">${actions}</td>
+                    </tr>
+                    <tr class="asset-row-mobile d-md-none">
+                        <td colspan="5" class="p-0">
+                            <div class="asset-card">
+                                <div class="asset-card-top">
+                                    <img src="${photo}" class="asset-thumb shadow-sm" onclick="window.open('${photo}')" alt="">
+                                    <div class="asset-card-main">
+                                        <div class="asset-card-name">${text(ast.name)}</div>
+                                        <div class="asset-card-sub">${sub}</div>
+                                    </div>
                                 </div>
-                            </td>
-                        </tr>`;
+                                <div class="asset-card-rows">
+                                    <div><span class="lbl">Plat</span><span class="val">${text(ast.plate) || '-'}</span></div>
+                                    <div><span class="lbl">No GSE</span><span class="val">${text(ast.gse_no)}</span></div>
+                                    <div><span class="lbl">Pemilik</span><span class="val">${text(ast.owner)}</span></div>
+                                    <div><span class="lbl">BBM</span><span class="val">${text(ast.fuel)}</span></div>
+                                </div>
+                                <div class="asset-card-actions">${actions}</div>
+                            </div>
+                        </td>
+                    </tr>`;
                 });
             }
         },
